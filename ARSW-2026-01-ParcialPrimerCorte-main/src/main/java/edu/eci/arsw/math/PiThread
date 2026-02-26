@@ -1,0 +1,22 @@
+package edu.eci.arsw.math;
+
+public class PiThread extends Thread {
+
+    private int start;
+    private int count;
+    private byte[] resultados;
+
+    public PiThread(int start, int count) {
+        this.start = start;
+        this.count = count;
+    }
+
+    @Override
+    public void run() {
+        resultados = PiDigits.getDigits(start, count);
+    }
+
+    public byte[] getResultados() {
+        return resultados;
+    }
+}
